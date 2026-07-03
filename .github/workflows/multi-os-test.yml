@@ -1,0 +1,49 @@
+name: Multi-OS Testing - Rohan
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  test-ubuntu:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Announce test start
+        run: echo "Testing on Ubuntu..."
+
+      - name: Display OS information
+        run: uname -a
+
+      - name: Create test file
+        run: echo "Ubuntu test by Rohan" > test-ubuntu.txt
+
+      - name: Display file contents
+        run: cat test-ubuntu.txt
+
+      - name: Announce test completion
+        run: echo "Ubuntu tests completed"
+
+  test-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Announce test start
+        run: echo "Testing on Windows..."
+
+      - name: Display OS information
+        run: systeminfo | findstr /B /C:"OS"
+
+      - name: Create test file
+        run: echo "Windows test by Rohan" > test-windows.txt
+
+      - name: Display file contents
+        run: type test-windows.txt
+
+      - name: Announce test completion
+        run: echo "Windows tests completed"
